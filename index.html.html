@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Number Gap Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 500px;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: inline-block;
+            width: 120px;
+            font-weight: bold;
+        }
+        .input-group input {
+            padding: 8px;
+            width: 100px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .result-box {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #e8f4fd;
+            border-left: 5px solid #3498db;
+            font-size: 16px;
+            line-height: 1.6;
+            display: none; /* මුලින්ම ප්‍රතිඵල හංගා තැබීමට */
+        }
+        span {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>සංඛ්‍යා පරතරය ගණනය කිරීම</h2>
+    
+    <!-- සංඛ්‍යා ඇතුළත් කිරීමට Text Fields -->
+    <div class="input-group">
+        <label>1 වන සංඛ්‍යාව:</label>
+        <input type="number" id="num1" value="46">
+    </div>
+    <div class="input-group">
+        <label>2 වන සංඛ්‍යාව:</label>
+        <input type="number" id="num2" value="53">
+    </div>
+    <div class="input-group">
+        <label>3 වන සංඛ්‍යාව:</label>
+        <input type="number" id="num3" value="71">
+    </div>
+    <div class="input-group">
+        <label>4 වන සංඛ්‍යාව:</label>
+        <input type="number" id="num4" value="80">
+    </div>
+
+    <button onclick="calculateGaps()">ගණනය කරන්න (Calculate)</button>
+    
+    <!-- ප්‍රතිඵල පෙන්වන කොටස -->
+    <div class="result-box" id="resultBox">
+        <div>සංඛ්‍යා අතර පරතරයන්: <span id="gaps"></span></div>
+        <div>පරතරයන්හි එකතුව: <span id="totalGap"></span></div>
+        <div>අවසාන පිළිතුර (මුල් සංඛ්‍යාව + එකතුව): <span id="finalResult" style="color: #27ae60; font-size: 18px;"></span></div>
+    </div>
+</div>
+
+<script>
+function calculateGaps() {
+    // Text fields වලින් අගයන් ලබාගෙන ඒවා Numbers බවට පත් කිරීම
+    const n1 = parseFloat(document.getElementById('num1').value);
+    const n2 = parseFloat(document.getElementById('num2').value);
+    const n3 = parseFloat(document.getElementById('num3').value);
+    const n4 = parseFloat(document.getElementById('num4').value);
+
+    // ඇතුළත් කළ අගයන් නිවැරදිදැයි බැලීම (Validation)
+    if (isNaN(n1) || isNaN(n2) || isNaN(n3) || isNaN(n4)) {
+        alert("කරුණාකර සංඛ්‍යා 4 ම නිවැරදිව ඇතුළත් කරන්න.");
+        return;
+    }
+
+    const numbers = [n1, n2, n3, n4];
+    let gaps = [];
+    let totalGap = 0;
+
+    // පරතරයන් (gaps) සෙවීම
+    for (let i = 0; i < numbers.length - 1; i++) {
+        let gap = numbers[i+1] - numbers[i];
+        gaps.push(gap);
+        totalGap += gap;
+    }
+
+    // මුල් සංඛ්‍යාවට පරතරයන්හි එකතුව එකතු කිරීම
+    const finalResult = numbers[0] + totalGap;
+
+    // ප්‍රතිඵල HTML පිටුවට ඇතුළත් කිරීම
+    document.getElementById('gaps').innerText = gaps.join(', ');
+    document.getElementById('totalGap').innerText = totalGap;
+    document.getElementById('finalResult').innerText = finalResult;
+
+    // ප්‍රතිඵල පෙන්වන බොක්ස් එක දර්ශනය කිරීම
+    document.getElementById('resultBox').style.display = 'block';
+}
+</script>
+
+</body>
+</html>
